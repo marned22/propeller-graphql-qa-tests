@@ -50,17 +50,17 @@ describe('User API', () => {
     });
 
     test('Handle non-existent users', async () => {
-  const variables = { id: '999' };
-  const response = await graphqlRequest(GET_USER_BY_ID, variables);
+        const variables = { id: '999' };
+        const response = await graphqlRequest(GET_USER_BY_ID, variables);
 
-  expect(response.errors).toBeUndefined();
+        expect(response.errors).toBeUndefined();
 
-  const user = response.data.user;
+        const user = response.data.user;
 
-  expect(user).toBeDefined();
-  expect(user.id).toBeNull();
-  expect(user.name).toBeNull();
-  expect(user.email).toBeNull();
-  expect(user.username).toBeNull();
-});
+        expect(user).toBeDefined();
+        expect(user.id).toBeNull();
+        expect(user.name).toBeNull();
+        expect(user.email).toBeNull();
+        expect(user.username).toBeNull();
+    });
 })

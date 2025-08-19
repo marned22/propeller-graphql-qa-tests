@@ -8,6 +8,9 @@ A comprehensive test suite for GraphQL APIs using Jest and Axios. This project t
 babel.config.cjs
 package.json
 README.md
+.github/
+    workflows/
+        ci.yml
 __tests__/
     album.test.js
     user.test.js
@@ -29,10 +32,12 @@ utils/
 - **Error Handling**: Tests for non-existent resources
 - **GraphQL Client**: Reusable client using [`graphqlRequest`](utils/graphqlclient.js) function
 - **Modular Queries**: Organized GraphQL queries and mutations in separate files
+- **CI/CD Integration**: Automated testing with GitHub Actions
+- **Multi-version Testing**: Tests against Node.js 18.x, 20.x, and 22.x
 
 ## Prerequisites
 
-- Node.js (version 14 or higher)
+- Node.js (version 18 or higher)
 - npm or yarn
 
 ## Installation
@@ -42,7 +47,7 @@ utils/
 
 ```bash
 npm install
-```
+
 
 ## Running Tests
 
@@ -50,6 +55,18 @@ To run all tests:
 
 ```bash
 npm test
+```
+
+To run tests with coverage:
+
+```bash
+npm run test:coverage
+```
+
+To run tests in watch mode:
+
+```bash
+npm run test:watch
 ```
 
 To run specific test files:
@@ -62,6 +79,14 @@ npx jest __tests__/user.test.js
 npx jest __tests__/album.test.js
 ```
 
+### CI/CD Pipeline
+
+This project includes automated testing via GitHub Actions:
+
+- **Triggers**: Runs on push to `main`/`develop`, pull requests, and daily at 9 AM UTC
+- **Multi-version Testing**: Tests against Node.js 18.x, 20.x, and 22.x
+- **Artifacts**: Collects test results and coverage reports
+- **Configuration**: See [`.github/workflows/ci.yml`](.github/workflows/ci.yml)
 
 ## API Endpoint
 
@@ -104,9 +129,10 @@ The tests use the GraphQLZero API: `https://graphqlzero.almansi.me/api`
 - `@babel/core` - Babel core functionality
 - `@babel/preset-env` - Babel preset for environment-specific transforms
 
-## Configuration
+## Configuration Files
 
 The project uses:
 - **Babel**: Configured in [babel.config.cjs](babel.config.cjs) for ES6+ support
 - **Jest**: Configured via [package.json](package.json) with ES module support
 - **GraphQL Client**: Custom client in [utils/graphqlclient.js](utils/graphqlclient.js)
+- **CI/CD**: GitHub Actions workflow in [.github/workflows/ci.yml](.github/workflows/ci.yml)
