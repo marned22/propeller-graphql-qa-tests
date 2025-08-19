@@ -1,0 +1,112 @@
+# GraphQL API Test Suite
+
+A comprehensive test suite for GraphQL APIs using Jest and Axios. This project tests user and album operations against the GraphQLZero API.
+
+## Project Structure
+
+```
+babel.config.cjs
+package.json
+README.md
+__tests__/
+    album.test.js
+    user.test.js
+graphql/
+    mutations/
+        albumMutations.js
+        userMutations.js
+    queries/
+        albumQueries.js
+        userQueries.js
+utils/
+    graphqlclient.js
+```
+
+## Features
+
+- **User Operations**: Create users, fetch user by ID, and get all users
+- **Album Operations**: Create albums, fetch album by ID, and get albums by user
+- **Error Handling**: Tests for non-existent resources
+- **GraphQL Client**: Reusable client using [`graphqlRequest`](utils/graphqlclient.js) function
+- **Modular Queries**: Organized GraphQL queries and mutations in separate files
+
+## Prerequisites
+
+- Node.js (version 14 or higher)
+- npm or yarn
+
+## Installation
+
+1. Clone the repository
+2. Install dependencies:
+
+```bash
+npm install
+```
+
+## Running Tests
+
+To run all tests:
+
+```bash
+npm test
+```
+
+To run specific test files:
+
+```bash
+# Run user tests only
+npx jest __tests__/user.test.js
+
+# Run album tests only
+npx jest __tests__/album.test.js
+```
+
+
+## API Endpoint
+
+The tests use the GraphQLZero API: `https://graphqlzero.almansi.me/api`
+
+## Test Coverage
+
+### User Tests ([__tests__/user.test.js](__tests__/user.test.js))
+- ✅ Get user by ID
+- ✅ Get all users
+- ✅ Create a new user
+- ✅ Handle non-existent users
+
+### Album Tests ([__tests__/album.test.js](__tests__/album.test.js))
+- ✅ Get album by ID
+- ✅ Get albums by user
+- ✅ Create a new album
+- ✅ Handle non-existent albums
+
+## GraphQL Operations
+
+### Queries
+- [`GET_USER_BY_ID`](graphql/queries/userQueries.js) - Fetch user details by ID
+- [`GET_USERS`](graphql/queries/userQueries.js) - Fetch all users
+- [`GET_ALBUM_BY_ID`](graphql/queries/albumQueries.js) - Fetch album details by ID
+- [`GET_ALBUMS_BY_USER`](graphql/queries/albumQueries.js) - Fetch albums for a specific user
+
+### Mutations
+- [`CREATE_USER`](graphql/mutations/userMutations.js) - Create a new user
+- [`CREATE_ALBUM`](graphql/mutations/albumMutations.js) - Create a new album
+
+## Dependencies
+
+### Runtime Dependencies
+- `axios` - HTTP client for GraphQL requests
+
+### Development Dependencies
+- `jest` - Testing framework
+- `babel-jest` - Babel transformer for Jest
+- `@babel/core` - Babel core functionality
+- `@babel/preset-env` - Babel preset for environment-specific transforms
+
+## Configuration
+
+The project uses:
+- **Babel**: Configured in [babel.config.cjs](babel.config.cjs) for ES6+ support
+- **Jest**: Configured via [package.json](package.json) with ES module support
+- **GraphQL Client**: Custom client in [utils/graphqlclient.js](utils/graphqlclient.js)
