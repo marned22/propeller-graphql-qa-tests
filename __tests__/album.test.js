@@ -1,6 +1,6 @@
 import { graphqlRequest } from "../utils/graphqlclient.js";
 import { GET_ALBUMS_BY_USER, GET_ALBUM_BY_ID } from "../graphql/queries/albumQueries.js";
-import { CREATE_ALBUM } from "../graphql/mutations/albumMutations.js";
+import { CREATE_ALBUM, UPDATE_ALBUM, DELETE_ALBUM } from "../graphql/mutations/albumMutations.js";
 
 describe('Album API', () => {
     let createdAlbumId;
@@ -29,7 +29,7 @@ describe('Album API', () => {
         
     });
 
-    test('Create a Album', async () => {
+    test('Create an Album', async () => {
         const variables ={
             input: {
                 title: 'Test Album Title',
@@ -47,6 +47,61 @@ describe('Album API', () => {
         expect(response.data.createAlbum.id).toBeDefined();
 
         createdAlbumId = response.data.createAlbum.id;
+    });
+
+    test('Update an Album', async () => {
+        const variables = {
+            id: '1',
+            input: {
+                title: 'Updated Album Title',
+                userId: '1'
+            }
+        };
+
+        const response = await graphqlRequest(UPDATE_ALBUM, variables);
+
+        expect(response.errors).toBeUndefined();
+        expect(response.data.updateAlbum).toBeDefined();
+        expect(response.data.updateAlbum.id).toBe('1');
+        expect(response.data.updateAlbum.title).toBe('Updated Album Title');
+        expect(response.data.updateAlbum.user).toBeDefined();
+        expect(response.data.updateAlbum.user.id).toBe('1');
+    });
+
+    test('Update an Album - title only', async () => {
+        const variables = {
+            id: '1',
+            input: {
+                title: 'Partially Updated Album'
+            }
+        };
+
+        const response = await graphqlRequest(UPDATE_ALBUM, variables);
+
+        expect(response.errors).toBeUndefined();
+        expect(response.data.updateAlbum).toBeDefined();
+        expect(response.data.updateAlbum.id).toBe('1');
+        expect(response.data.updateAlbum.title).toBe('Partially Updated Album');
+    });
+
+    test('Delete an Album', async () => {
+        const variables = { id: '1' };
+
+        const response = await graphqlRequest(DELETE_ALBUM, variables);
+
+        expect(response.errors).toBeUndefined();
+        expect(response.data.deleteAlbum).toBeDefined();
+        expect(response.data.deleteAlbum).toBe(true);
+    });
+
+    test('Delete a non-existent Album', async () => {
+        const variables = { id: '99999' };
+
+        const response = await graphqlRequest(DELETE_ALBUM, variables);
+
+        // GraphQLZero returns true even for non-existent IDs (mock API behavior)
+        expect(response.errors).toBeUndefined();
+        expect(response.data.deleteAlbum).toBeDefined();
     });
 
     test('Handle non-existent album', async () => {

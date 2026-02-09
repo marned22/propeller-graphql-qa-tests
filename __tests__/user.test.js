@@ -1,6 +1,6 @@
 import { graphqlRequest } from '../utils/graphqlclient.js'
 import { GET_USER_BY_ID, GET_USERS } from '../graphql/queries/userQueries.js'
-import { CREATE_USER } from '../graphql/mutations/userMutations.js'
+import { CREATE_USER, UPDATE_USER, DELETE_USER } from '../graphql/mutations/userMutations.js'
 
 describe('User API', () => {
     let createdUserId;
@@ -47,6 +47,61 @@ describe('User API', () => {
         expect(response.data.createUser.id).toBeDefined();
 
         createdUserId = response.data.createUser.id;
+    });
+
+    test('Update a User', async () => {
+        const variables = {
+            id: '1',
+            input: {
+                name: 'Updated User Name',
+                email: 'updated@example.com',
+                username: 'updateduser'
+            }
+        };
+
+        const response = await graphqlRequest(UPDATE_USER, variables);
+
+        expect(response.errors).toBeUndefined();
+        expect(response.data.updateUser).toBeDefined();
+        expect(response.data.updateUser.id).toBe('1');
+        expect(response.data.updateUser.name).toBe('Updated User Name');
+        expect(response.data.updateUser.email).toBe('updated@example.com');
+        expect(response.data.updateUser.username).toBe('updateduser');
+    });
+
+    test('Update a User - partial update', async () => {
+        const variables = {
+            id: '1',
+            input: {
+                name: 'Partially Updated Name'
+            }
+        };
+
+        const response = await graphqlRequest(UPDATE_USER, variables);
+
+        expect(response.errors).toBeUndefined();
+        expect(response.data.updateUser).toBeDefined();
+        expect(response.data.updateUser.id).toBe('1');
+        expect(response.data.updateUser.name).toBe('Partially Updated Name');
+    });
+
+    test('Delete a User', async () => {
+        const variables = { id: '1' };
+
+        const response = await graphqlRequest(DELETE_USER, variables);
+
+        expect(response.errors).toBeUndefined();
+        expect(response.data.deleteUser).toBeDefined();
+        expect(response.data.deleteUser).toBe(true);
+    });
+
+    test('Delete a non-existent User', async () => {
+        const variables = { id: '99999' };
+
+        const response = await graphqlRequest(DELETE_USER, variables);
+
+        expect(response.errors).toBeUndefined();
+        expect(response.data.deleteUser).toBeDefined();
     });
 
     test('Handle non-existent users', async () => {

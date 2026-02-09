@@ -27,8 +27,8 @@ utils/
 
 ## Features
 
-- **User Operations**: Create users, fetch user by ID, and get all users
-- **Album Operations**: Create albums, fetch album by ID, and get albums by user
+- **User Operations**: Create, update, delete users, fetch user by ID, and get all users
+- **Album Operations**: Create, update, delete albums, fetch album by ID, and get albums by user
 - **Error Handling**: Tests for non-existent resources
 - **GraphQL Client**: Reusable client using [`graphqlRequest`](utils/graphqlclient.js) function
 - **Modular Queries**: Organized GraphQL queries and mutations in separate files
@@ -98,12 +98,16 @@ The tests use the GraphQLZero API: `https://graphqlzero.almansi.me/api`
 - ✅ Get user by ID
 - ✅ Get all users
 - ✅ Create a new user
+- ✅ Update a user (full and partial updates)
+- ✅ Delete a user
 - ✅ Handle non-existent users
 
 ### Album Tests ([__tests__/album.test.js](__tests__/album.test.js))
 - ✅ Get album by ID
 - ✅ Get albums by user
 - ✅ Create a new album
+- ✅ Update an album (full and partial updates)
+- ✅ Delete an album
 - ✅ Handle non-existent albums
 
 ## GraphQL Operations
@@ -116,7 +120,11 @@ The tests use the GraphQLZero API: `https://graphqlzero.almansi.me/api`
 
 ### Mutations
 - [`CREATE_USER`](graphql/mutations/userMutations.js) - Create a new user
+- [`UPDATE_USER`](graphql/mutations/userMutations.js) - Update an existing user
+- [`DELETE_USER`](graphql/mutations/userMutations.js) - Delete a user
 - [`CREATE_ALBUM`](graphql/mutations/albumMutations.js) - Create a new album
+- [`UPDATE_ALBUM`](graphql/mutations/albumMutations.js) - Update an existing album
+- [`DELETE_ALBUM`](graphql/mutations/albumMutations.js) - Delete an album
 
 ## Dependencies
 
